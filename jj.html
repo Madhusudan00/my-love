@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Anniversary ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    background:#000;
+}
+
+/* ===============================
+BACKGROUND ANIMATED GRADIENT
+================================= */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:linear-gradient(-45deg,#ff5f9e,#ff85a2,#ffcad4,#ffd6ff);
+    background-size:400% 400%;
+    animation:gradient 12s ease infinite;
+    z-index:-3;
+}
+
+@keyframes gradient{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===============================
+FLOATING HEARTS
+================================= */
+
+.hearts{
+    position:fixed;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+}
+
+.hearts span{
+    position:absolute;
+    display:block;
+    color:rgba(255,255,255,0.7);
+    animation:animateHearts linear infinite;
+    bottom:-150px;
+}
+
+@keyframes animateHearts{
+    0%{
+        transform:translateY(0) rotate(0deg);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ===============================
+INTRO SCREEN
+================================= */
+
+.intro{
+    position:fixed;
+    width:100%;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    z-index:999;
+    color:white;
+    backdrop-filter:blur(5px);
+}
+
+.intro h1{
+    font-size:3rem;
+    animation:fadeDown 1.5s ease;
+}
+
+.intro p{
+    margin-top:15px;
+    font-size:1.1rem;
+    line-height:1.7;
+    animation:fadeUp 2s ease;
+}
+
+/* ===============================
+CAKE
+================================= */
+
+.cake{
+    position:relative;
+    margin-top:40px;
+    transform:scale(1.1);
+    animation:floatCake 3s ease-in-out infinite;
+}
+
+@keyframes floatCake{
+    0%{transform:translateY(0px);}
+    50%{transform:translateY(-10px);}
+    100%{transform:translateY(0px);}
+}
+
+.layer1,.layer2,.layer3{
+    border-radius:20px;
+    margin:auto;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.layer1{
+    width:120px;
+    height:60px;
+    background:#ffc2d1;
+}
+
+.layer2{
+    width:180px;
+    height:65px;
+    background:#ff8fab;
+    margin-top:-5px;
+}
+
+.layer3{
+    width:240px;
+    height:70px;
+    background:#ff4f81;
+    margin-top:-5px;
+}
+
+.candle{
+    width:14px;
+    height:70px;
+    background:white;
+    margin:auto;
+    position:relative;
+    border-radius:10px;
+}
+
+.flame{
+    width:25px;
+    height:25px;
+    background:gold;
+    border-radius:50%;
+    position:absolute;
+    top:-22px;
+    left:-6px;
+    box-shadow:0 0 30px gold;
+    animation:flicker 0.8s infinite;
+}
+
+@keyframes flicker{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* ===============================
+BUTTON
+================================= */
+
+.blow-btn{
+    margin-top:35px;
+    padding:16px 35px;
+    border:none;
+    border-radius:50px;
+    background:white;
+    color:#ff4f81;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.blow-btn:hover{
+    transform:scale(1.08);
+}
+
+/* ===============================
+MAIN WEBSITE
+================================= */
+
+.main{
+    display:none;
+    color:white;
+}
+
+/* ===============================
+HERO
+================================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+    position:relative;
+}
+
+.hero h1{
+    font-size:4rem;
+    animation:zoomIn 2s ease;
+}
+
+.hero p{
+    margin-top:20px;
+    max-width:700px;
+    line-height:1.9;
+    font-size:1.2rem;
+    animation:fadeUp 2s ease;
+}
+
+.big-heart{
+    font-size:90px;
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.2);}
+    100%{transform:scale(1);}
+}
+
+/* ===============================
+TIMELINE
+================================= */
+
+.timeline-section{
+    padding:80px 20px;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:70px;
+    color:white;
+}
+
+.timeline{
+    max-width:1000px;
+    margin:auto;
+    position:relative;
+}
+
+.timeline::after{
+    content:'';
+    position:absolute;
+    width:4px;
+    background:white;
+    top:0;
+    bottom:0;
+    left:50%;
+}
+
+.container{
+    width:50%;
+    position:relative;
+    padding:20px 40px;
+}
+
+.left{
+    left:0;
+}
+
+.right{
+    left:50%;
+}
+
+.content{
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    border-radius:25px;
+    padding:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    transition:0.4s;
+}
+
+.content:hover{
+    transform:translateY(-8px) scale(1.02);
+}
+
+.timeline-img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+.content h3{
+    margin-bottom:10px;
+    font-size:1.4rem;
+}
+
+.content p{
+    line-height:1.8;
+}
+
+.date{
+    display:inline-block;
+    margin-top:12px;
+    font-weight:600;
+    color:#ffe066;
+}
+
+/* ===============================
+FOOTER
+================================= */
+
+.footer{
+    text-align:center;
+    padding:40px 20px;
+    font-size:1.1rem;
+    color:white;
+}
+
+/* ===============================
+ANIMATIONS
+================================= */
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(40px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+/* ===============================
+MOBILE
+================================= */
+
+@media(max-width:768px){
+
+.hero h1{
+    font-size:2.5rem;
+}
+
+.section-title{
+    font-size:2.2rem;
+}
+
+.timeline::after{
+    left:20px;
+}
+
+.container{
+    width:100%;
+    padding-left:60px;
+    padding-right:15px;
+}
+
+.right{
+    left:0;
+}
+
+.timeline-img{
+    height:200px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING HEARTS -->
+
+<div class="hearts">
+    <span style="left:10%;font-size:20px;animation-duration:8s;">❤️</span>
+    <span style="left:20%;font-size:35px;animation-duration:12s;">💖</span>
+    <span style="left:35%;font-size:25px;animation-duration:10s;">💕</span>
+    <span style="left:50%;font-size:40px;animation-duration:14s;">❤️</span>
+    <span style="left:65%;font-size:22px;animation-duration:9s;">💞</span>
+    <span style="left:80%;font-size:30px;animation-duration:13s;">💘</span>
+    <span style="left:90%;font-size:20px;animation-duration:11s;">❤️</span>
+</div>
+
+<!-- INTRO -->
+
+<div class="intro" id="intro">
+
+    <h1>Happy 1st Anniversary ❤️</h1>
+
+    <p>
+        Make a wish my love ✨<br>
+        Blow the candle and enter our magical love story ❤️
+    </p>
+
+    <!-- CAKE -->
+
+    <div class="cake">
+
+        <div class="candle">
+            <div class="flame" id="flame"></div>
+        </div>
+
+        <div class="layer1"></div>
+        <div class="layer2"></div>
+        <div class="layer3"></div>
+
+    </div>
+
+    <button class="blow-btn" onclick="blowCandle()">
+        Blow Candle 🎂
+    </button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main" id="main">
+
+<audio id="music" loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<section class="hero">
+
+    <div class="big-heart">❤️</div>
+
+    <h1>Happy Anniversary My Love</h1>
+
+    <p>
+        Every moment with you feels magical.
+        Thank you for becoming my happiness,
+        my comfort, and my forever ❤️
+    </p>
+
+</section>
+
+<!-- TIMELINE -->
+
+<section class="timeline-section">
+
+    <h2 class="section-title">Our Beautiful Journey ✨</h2>
+
+    <div class="timeline">
+
+        <div class="container left">
+            <div class="content">
+
+                <img src="first-see.jpg" class="timeline-img">
+
+                <h3>💖 The First Time I Saw You</h3>
+
+                <p>
+                    The moment I saw you,
+                    my world became more beautiful.
+                </p>
+
+                <span class="date">Beginning of Love ❤️</span>
+
+            </div>
+        </div>
+
+        <div class="container right">
+            <div class="content">
+
+                <img src="her-voice.jpg" class="timeline-img">
+
+                <h3>🎧 Your Voice</h3>
+
+                <p>
+                    Your voice became my favorite melody,
+                    calming my heart every single time.
+                </p>
+
+                <span class="date">My Favorite Sound 🎶</span>
+
+            </div>
+        </div>
+
+        <div class="container left">
+            <div class="content">
+
+                <img src="first-chat.jpg" class="timeline-img">
+
+                <h3>💬 Our First Conversation</h3>
+
+                <p>
+                    One conversation turned into
+                    endless memories and love.
+                </p>
+
+                <span class="date">Where Everything Started 🌸</span>
+
+            </div>
+        </div>
+
+        <div class="container right">
+            <div class="content">
+
+                <img src="memory.jpg" class="timeline-img">
+
+                <h3>📸 Favorite Memory</h3>
+
+                <p>
+                    Every smile and every second with you
+                    became unforgettable.
+                </p>
+
+                <span class="date">Forever Mine 💞</span>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<div class="footer">
+    Made with ❤️ for the love of my life
+</div>
+
+</div>
+
+<script>
+
+/* BLOW CANDLE */
+
+function blowCandle(){
+
+    document.getElementById("flame").style.display = "none";
+
+    // MASSIVE CONFETTI
+
+    let duration = 5 * 1000;
+    let end = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount:10,
+            angle:60,
+            spread:80,
+            origin:{ x:0 }
+        });
+
+        confetti({
+            particleCount:10,
+            angle:120,
+            spread:80,
+            origin:{ x:1 }
+        });
+
+        confetti({
+            particleCount:20,
+            spread:120,
+            origin:{ y:0.6 }
+        });
+
+        if(Date.now() < end){
+            requestAnimationFrame(frame);
+        }
+
+    })();
+
+    // OPEN WEBSITE
+
+    setTimeout(() => {
+
+        document.getElementById("intro").style.opacity = "0";
+
+        setTimeout(() => {
+
+            document.getElementById("intro").style.display = "none";
+            document.getElementById("main").style.display = "block";
+
+            document.getElementById("music").play();
+
+            // EXTRA CONFETTI
+
+            confetti({
+                particleCount:300,
+                spread:150,
+                origin:{ y:0.5 }
+            });
+
+        },1000);
+
+    },2000);
+
+}
+
+</script>
+
+</body>
+</html>
